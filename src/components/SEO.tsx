@@ -1,5 +1,8 @@
 import { Helmet } from "react-helmet-async";
 
+export const SITE_URL = "https://brightemmanuel.org";
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo152.jpg`;
+
 interface SEOProps {
   title?: string;
   description?: string;
@@ -11,6 +14,7 @@ interface SEOProps {
   twitterTitle?: string;
   twitterDescription?: string;
   twitterImage?: string;
+  twitterHandle?: string;
   canonical?: string;
   type?: string;
   name?: string;
@@ -23,11 +27,12 @@ const SEO = ({
   keywords,
   ogTitle,
   ogDescription,
-  ogImage,
+  ogImage = DEFAULT_OG_IMAGE,
   ogUrl,
   twitterTitle,
   twitterDescription,
   twitterImage,
+  twitterHandle = "@brightafia",
   canonical,
   noindex,
   type = "website",
@@ -39,8 +44,12 @@ const SEO = ({
       {title && <title>{title}</title>}
       {description && <meta name="description" content={description} />}
       {keywords && <meta name="keywords" content={keywords} />}
-      {canonical && <link rel="canonical" href={canonical} />}
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
+      <meta name="author" content={name} />
+      {canonical && !noindex && <link rel="canonical" href={canonical} />}
+      <meta
+        name="robots"
+        content={noindex ? "noindex, nofollow" : "index, follow"}
+      />
 
       {/* Opengraph tags */}
       {ogTitle || title ? (
@@ -53,7 +62,7 @@ const SEO = ({
         />
       ) : null}
       {ogImage ? <meta property="og:image" content={ogImage} /> : null}
-      {ogUrl || canonical ? (
+      {(ogUrl || canonical) && !noindex ? (
         <meta property="og:url" content={ogUrl || canonical} />
       ) : null}
       <meta property="og:type" content={type} />
@@ -61,7 +70,8 @@ const SEO = ({
 
       {/* Twitter tags */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:creator" content={name} />
+      <meta name="twitter:creator" content={twitterHandle} />
+      <meta name="twitter:site" content={twitterHandle} />
       {twitterTitle || title ? (
         <meta name="twitter:title" content={twitterTitle || title} />
       ) : null}

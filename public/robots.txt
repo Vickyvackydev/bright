@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-
-Sitemap: https://www.brightemmanuel.com/sitemap.xml
+Sitemap: https://brightemmanuel.org/sitemap.xml

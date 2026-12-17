@@ -1,6 +1,6 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./layout";
-import SEO from "./components/SEO";
+import SEO, { DEFAULT_OG_IMAGE, SITE_URL } from "./components/SEO";
 import SchemaData from "./components/SchemaData";
 
 import Home from "./pages/home";
@@ -123,6 +123,9 @@ function App() {
   };
 
   const seoData = getPageSEO();
+  const normalizedPath =
+    pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const canonicalUrl = `${SITE_URL}${normalizedPath}`;
 
   // useEffect(() => {
   //   window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
@@ -140,15 +143,16 @@ function App() {
         title={seoData.title}
         description={seoData.description}
         keywords={seoData.keywords}
-        canonical={`https://www.brightemmanuel.com${pathname}`}
-        ogUrl={`https://www.brightemmanuel.com${pathname}`}
+        canonical={canonicalUrl}
+        ogUrl={canonicalUrl}
         noindex={seoData.noindex}
       />
       <SchemaData
         type="Person"
         data={{
           name: "Bright Emmanuel Afia",
-          url: "https://www.brightemmanuel.com",
+          url: SITE_URL,
+          image: DEFAULT_OG_IMAGE,
           jobTitle: "Growth Marketer & Creative Director",
           address: {
             "@type": "PostalAddress",
